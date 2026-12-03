@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exemplo Prumo · migração do app Feira</title>
+<meta name="color-scheme" content="light dark">
+<!-- prumo:head -->
+</head>
+<body>
+<!-- Exemplo fictício: mostra todos os componentes do Prumo. Copie e troque o conteúdo. -->
+<main class="p-pagina"><div class="p-coluna">
+
+<header class="p-abre" id="resumo">
+  <p class="p-sobre"><span>Segunda, 14 de setembro</span><span>09:10</span><span class="p-estado p-estado--sinal p-estado--vivo">migração em curso</span></p>
+  <h1 class="p-titulo">A migração termina na quinta. <em>Falta uma decisão sobre o cache.</em></h1>
+  <p class="p-lead">41 das 48 tabelas já rodam no servidor novo, e as respostas ficaram <strong>64&nbsp;ms mais rápidas</strong>. Os erros subiram um pouco depois da troca do cache, e é isso que precisa de escolha até terça.</p>
+</header>
+
+<div class="p-numeros">
+  <div class="p-num p-num--sinal">
+    <span class="p-num__rotulo">Taxa de erro</span>
+    <span class="p-num__valor">0,12<span class="p-num__unid">%</span></span>
+    <span class="p-num__ctx"><span class="p-delta p-delta--ruim">+0,04 pp</span> desde a troca do cache, últimas 24 h</span>
+  </div>
+  <div class="p-num">
+    <span class="p-num__rotulo">Resposta, p95</span>
+    <span class="p-num__valor">182<span class="p-num__unid">ms</span></span>
+    <span class="p-num__ctx"><span class="p-delta p-delta--bom">−64 ms</span> contra o servidor antigo, semana passada</span>
+  </div>
+  <div class="p-num">
+    <span class="p-num__rotulo">Tabelas migradas</span>
+    <span class="p-num__valor">41<span class="p-num__unid">de 48</span></span>
+    <div class="p-medidor" style="--v:85%" role="img" aria-label="85%"><i></i></div>
+    <span class="p-num__ctx">85%, as 7 maiores ficam para quarta</span>
+  </div>
+  <div class="p-num">
+    <span class="p-num__rotulo">Pendências</span>
+    <span class="p-num__valor p-tnum" data-p-faltam>5</span>
+    <span class="p-num__ctx">abertas; marque na seção 3</span>
+  </div>
+</div>
+
+<aside class="p-destaque" aria-labelledby="decisao">
+  <span class="p-destaque__rotulo">Decidir até terça</span>
+  <h2 id="decisao">Manter o cache novo e corrigir as chaves, ou voltar ao antigo até a migração acabar?</h2>
+  <p>O cache novo explica a alta de erros: chaves antigas expiram antes da hora. <strong>Corrigir leva meio dia</strong>; voltar leva dez minutos, mas perde metade do ganho de velocidade.</p>
+  <p><button class="p-copiar" data-p-copiar>feira cache --manter --corrigir-chaves</button></p>
+</aside>
+
+<section class="p-secao" id="agenda" aria-labelledby="h-agenda">
+  <div class="p-secao__cab">
+    <span class="p-secao__n">01</span>
+    <h2 id="h-agenda">Implantações por dia</h2>
+    <p class="p-secao__resumo"><strong>Produção está em dia.</strong> Homologação perdeu a janela de sexta e tem duas implantações atrasadas.</p>
+  </div>
+  <div class="p-agenda" data-p-agenda><script type="application/json">
+{"titulo":"Implantações por dia, 10 a 22 de setembro","inicio":"2026-09-10","dias":13,"hoje":"2026-09-14","linhas":[
+ {"nome":"Produção","sub":"janela 06:00","itens":{"2026-09-10":[{"txt":"Tabelas 1 a 12"}],"2026-09-11":[{"txt":"Tabelas 13 a 30"}],"2026-09-14":[{"txt":"Tabelas 31 a 41"},{"txt":"Troca do cache"}],"2026-09-16":[{"tipo":"planejado","txt":"Tabelas 42 a 48"}],"2026-09-17":[{"tipo":"sinal","txt":"Desligar o servidor antigo"}]}},
+ {"nome":"Homologação","sub":"janela 22:00","itens":{"2026-09-10":[{"txt":"Ensaio 1"}],"2026-09-11":[{"tipo":"atrasado","txt":"Ensaio 2, janela perdida"},{"tipo":"atrasado","txt":"Ensaio 3, janela perdida"}],"2026-09-15":[{"tipo":"planejado","txt":"Ensaio 2 e 3"}],"2026-09-16":[{"tipo":"planejado","txt":"Ensaio final"}]}}]}
+</script></div>
+  <div class="p-legenda" aria-hidden="true">
+    <span><i class="p-pip"></i>feito</span>
+    <span><i class="p-pip p-pip--planejado"></i>planejado</span>
+    <span><i class="p-pip p-pip--atrasado"></i>atrasado</span>
+    <span><i class="p-pip p-pip--sinal"></i>marco</span>
+  </div>
+  <details class="p-mais" style="margin-top:var(--e-6)">
+    <summary>Por que a homologação atrasou <small>registro de sexta</small></summary>
+    <div class="p-mais__corpo"><p>A janela de sexta caiu junto com a manutenção do provedor. Os dois ensaios passam para terça, sem efeito na data final.</p></div>
+  </details>
+</section>
+
+<section class="p-secao" id="etapas" aria-labelledby="h-etapas">
+  <div class="p-secao__cab">
+    <span class="p-secao__n">02</span>
+    <h2 id="h-etapas">Etapas</h2>
+    <p class="p-secao__resumo"><strong>Duas de quatro prontas.</strong> A troca do cache precisa de ajuste antes das tabelas grandes.</p>
+  </div>
+  <div class="p-dupla">
+    <ul class="p-linhas">
+      <li><span class="p-linhas__meta">qui 10/9</span><span class="p-linhas__corpo"><strong>Cópia inicial</strong><span>12 tabelas, 3,1 GB</span></span><span class="p-estado p-estado--ok">feito</span></li>
+      <li><span class="p-linhas__meta">sex 11/9</span><span class="p-linhas__corpo"><strong>Leitura em dobro</strong><span>respostas comparadas, 0 divergências</span></span><span class="p-estado p-estado--ok">feito</span></li>
+      <li><span class="p-linhas__meta">seg 14/9</span><span class="p-linhas__corpo"><strong>Troca do cache</strong><span>erros subiram 0,04 pp</span></span><span class="p-estado p-estado--atencao">atenção</span></li>
+      <li><span class="p-linhas__meta">qua 16/9</span><span class="p-linhas__corpo"><strong>Tabelas grandes</strong><span>7 tabelas, 19 GB</span></span><span class="p-estado">planejado</span></li>
+    </ul>
+    <div class="p-pilha">
+      <h3 class="p-h3">Para conferir o estado</h3>
+      <p><button class="p-copiar" data-p-copiar>feira status --migracao</button></p>
+      <p class="p-apoio">Mostra tabela por tabela, com a hora da última cópia. Passe o mouse sobre um <span data-dica="Toda dica nasce do elemento que a chamou." tabindex="0" class="p-link">termo</span> para ver a dica.</p>
+      <p><button class="p-botao">Abrir painel</button> <button class="p-botao p-botao--leve">Exportar</button></p>
+    </div>
+  </div>
+</section>
+
+<section class="p-secao" id="tarefas" aria-labelledby="h-tarefas" data-p-tarefas="exemplo-feira">
+  <div class="p-secao__cab">
+    <span class="p-secao__n">03</span>
+    <h2 id="h-tarefas">Pendências</h2>
+    <p class="p-secao__resumo">A página lembra o que você marcar; o resolvido desce para o fim.</p>
+  </div>
+  <div class="p-tarefas__topo">
+    <span class="p-tarefas__conta" data-p-conta></span>
+    <div class="p-medidor p-medidor--ok" data-p-progresso><i></i></div>
+    <button class="p-botao p-botao--leve" data-p-limpar>Desmarcar tudo</button>
+  </div>
+  <div class="p-tarefas">
+    <div>
+      <h3 class="p-h3">Decisões</h3>
+      <ul class="p-lista">
+        <li><label class="p-tarefa"><input type="checkbox" data-id="d1"><span class="p-tarefa__txt"><strong>Escolher o caminho do cache</strong><span>Até terça, para não atrasar quarta.</span></span></label></li>
+        <li><label class="p-tarefa"><input type="checkbox" data-id="d2"><span class="p-tarefa__txt"><strong>Aprovar a janela de quinta</strong><span>Desligamento do servidor antigo às 06:00.</span></span></label></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="p-h3">Execução</h3>
+      <ul class="p-lista">
+        <li><label class="p-tarefa"><input type="checkbox" data-id="e1"><span class="p-tarefa__txt"><strong>Refazer os ensaios 2 e 3</strong><span>Terça, 22:00.</span></span></label></li>
+        <li><label class="p-tarefa"><input type="checkbox" data-id="e2"><span class="p-tarefa__txt"><strong>Avisar o suporte</strong><span>Texto pronto no canal da equipe.</span></span></label></li>
+        <li><label class="p-tarefa"><input type="checkbox" data-id="e3"><span class="p-tarefa__txt"><strong>Guardar o backup final</strong><span>Antes de desligar o antigo.</span></span></label></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="p-rodape">
+  <p>Exemplo fictício do design system Prumo. Fontes de uma página real vão aqui, com a hora em que foram lidas.</p>
+</footer>
+
+</div></main>
+
+<nav class="p-doca" aria-label="Seções">
+  <div class="p-doca__itens">
+    <span class="p-doca__marca" aria-hidden="true"></span>
+    <a href="#resumo">Resumo</a><a href="#agenda">Agenda</a><a href="#etapas">Etapas</a><a href="#tarefas">Pendências</a>
+  </div>
+  <span class="p-doca__sep" aria-hidden="true"></span>
+  <button type="button" data-p-tema></button>
+</nav>
+<!-- prumo:js -->
+</body>
+</html>

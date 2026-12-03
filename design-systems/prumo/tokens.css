@@ -1,0 +1,89 @@
+/* Prumo · tokens
+   Cor em OKLCH (luminosidade perceptual: o mesmo L parece igualmente claro em qualquer matiz).
+   Claro/escuro por light-dark(): segue o sistema; [data-tema] na <html> força um dos dois. */
+:root{
+  color-scheme:light dark;
+
+  /* Superfícies: papel quente no claro, grafite quente no escuro. Nada de cinza azulado genérico. */
+  --papel:      light-dark(oklch(0.985 0.004 85), oklch(0.165 0.006 60));
+  --papel-2:    light-dark(oklch(0.962 0.006 80), oklch(0.205 0.007 60));   /* faixa, destaque de linha */
+  --papel-3:    light-dark(oklch(0.93 0.008 78),  oklch(0.255 0.008 60));   /* trilho, célula vazia */
+  --tinta:      light-dark(oklch(0.22 0.012 60),  oklch(0.95 0.006 85));    /* texto principal */
+  --tinta-2:    light-dark(oklch(0.46 0.012 60),  oklch(0.74 0.008 80));    /* texto de apoio, AA em corpo */
+  --tinta-3:    light-dark(oklch(0.6 0.01 60),    oklch(0.58 0.008 80));    /* só rótulo grande ou decorativo */
+  --fio:        light-dark(oklch(0.22 0.012 60 / 0.12), oklch(0.95 0.006 85 / 0.12));  /* filete de 1px */
+  --fio-forte:  light-dark(oklch(0.22 0.012 60 / 0.24), oklch(0.95 0.006 85 / 0.24));
+
+  /* Um único acento: laranja-sinal. Usado para "olhe aqui", nunca para enfeite. */
+  --sinal:      light-dark(oklch(0.6 0.19 40),  oklch(0.75 0.16 52));
+  --sinal-tinta:light-dark(oklch(0.5 0.17 38),  oklch(0.8 0.13 55));       /* texto em acento, AA */
+  --sinal-fundo:light-dark(oklch(0.6 0.19 40 / 0.09), oklch(0.75 0.16 52 / 0.12));
+
+  /* Estado. Cor nunca sozinha: sempre com palavra ou forma junto. */
+  --ok:         light-dark(oklch(0.55 0.13 152), oklch(0.77 0.14 152));
+  --ok-fundo:   light-dark(oklch(0.55 0.13 152 / 0.1), oklch(0.77 0.14 152 / 0.13));
+  --atencao:    light-dark(oklch(0.58 0.13 72),  oklch(0.82 0.14 82));
+  --atencao-fundo:light-dark(oklch(0.7 0.14 75 / 0.14), oklch(0.82 0.14 82 / 0.13));
+  --erro:       light-dark(oklch(0.55 0.19 27),  oklch(0.72 0.16 25));
+  --erro-fundo: light-dark(oklch(0.55 0.19 27 / 0.09), oklch(0.72 0.16 25 / 0.13));
+  --neutro:     var(--tinta-3);
+
+  /* Vidro: só na camada de controles que flutua sobre o conteúdo (doca). */
+  --vidro:      light-dark(oklch(0.985 0.004 85 / 0.72), oklch(0.22 0.007 60 / 0.68));
+  --vidro-borda:light-dark(oklch(1 0 0 / 0.7), oklch(1 0 0 / 0.09));
+  --sombra-doca:0 1px 0 var(--vidro-borda) inset, 0 8px 28px oklch(0.2 0.02 60 / 0.16), 0 0 0 0.5px var(--fio-forte);
+
+  /* Tipo. Inter Prumo vem embutida pelo montar.py; o resto é reserva. */
+  --fonte: "Inter Prumo", "Segoe UI Variable Text", -apple-system, "SF Pro Text", system-ui, sans-serif;
+  --fonte-mono: "Cascadia Code", "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
+
+  /* Escala fluida 390px → 1280px. Corpo nunca abaixo de 16px. */
+  --t-rotulo: 0.8125rem;                                   /* 13px: só rótulo em caixa alta ou mono */
+  --t-apoio:  clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem); /* 14 → 15 */
+  --t-corpo:  clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);    /* 16 → 17 */
+  --t-lead:   clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);/* 18 → 21 */
+  --t-h3:     clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);
+  --t-h2:     clamp(1.5rem, 1.3rem + 0.85vw, 2rem);        /* 24 → 32 */
+  --t-numero: clamp(2rem, 1.6rem + 1.7vw, 3rem);           /* 32 → 48 */
+  --t-titulo: clamp(2.25rem, 1.5rem + 3.2vw, 4.25rem);     /* 36 → 68 */
+  --lh-corpo: 1.55; --lh-titulo: 1.04; --lh-h: 1.18;
+  /* Tracking da Inter: negativo no grande, levemente positivo no pequeno. */
+  --tr-titulo: -0.034em; --tr-h2: -0.022em; --tr-numero: -0.03em; --tr-rotulo: 0.04em;
+
+  /* Espaço em base 4. Seções respiram em --e-8/--e-9. */
+  --e-1:4px; --e-2:8px; --e-3:12px; --e-4:16px; --e-5:20px; --e-6:24px; --e-7:32px; --e-8:48px; --e-9:72px; --e-10:112px;
+  --medida: 68ch;          /* largura de leitura */
+  --largura: 1120px;       /* largura de figuras e faixas */
+  --r-1:6px; --r-2:10px; --r-3:16px; --r-pilula:999px;
+
+  /* Movimento. Curvas com fallback cubic-bezier declarado antes do linear().
+     Molas geradas da física (massa 1), famílias do Material 3 Expressive:
+     espaço = posição/tamanho (pode passar do ponto), efeito = cor/opacidade (nunca passa). */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-gaveta: cubic-bezier(0.32, 0.72, 0, 1);
+  --mola-espaco: var(--ease-out);
+  --mola-espaco-rapido: var(--ease-out);
+  --mola-efeito: var(--ease-out);
+  --d-toque: 140ms;   /* resposta a clique */
+  --d-curta: 200ms;   /* cor, hover, foco */
+  --d-media: 280ms;   /* abrir/fechar, entrar */
+  --d-longa: 420ms;   /* mudança de lugar */
+  --d-espaco: 412ms; --d-espaco-rapido: 348ms; --d-espaco-lento: 568ms; --d-efeito: 212ms;
+  --mover: 1;         /* multiplica todo deslocamento; vira 0 em reduced-motion */
+}
+@supports (transition-timing-function: linear(0, 1)){
+  :root{
+    /* k=380 ζ=0.8: pico 1,5% (quase sem quique), 412ms */
+    --mola-espaco: linear(0, 0.038, 0.128, 0.246, 0.371, 0.493, 0.604, 0.701, 0.782, 0.848, 0.899, 0.938, 0.967, 0.987, 1, 1.008, 1.013, 1.015, 1.015, 1.014, 1.013, 1.011, 1.009, 1.007, 1.005, 1.004, 1.003, 1);
+    /* k=800 ζ=0.6: pico 9,5%, 348ms. Só para confirmação pequena (marca de feito). */
+    --mola-espaco-rapido: linear(0, 0.057, 0.194, 0.369, 0.549, 0.713, 0.849, 0.954, 1.026, 1.07, 1.091, 1.094, 1.087, 1.073, 1.056, 1.039, 1.024, 1.012, 1.003, 0.996, 0.993, 0.991, 0.991, 0.992, 0.993, 0.995, 0.997, 1);
+    /* k=1600 ζ=1: criticamente amortecida, 212ms. Para opacidade e cor. */
+    --mola-efeito: linear(0, 0.139, 0.375, 0.582, 0.734, 0.837, 0.902, 0.942, 0.966, 0.981, 0.989, 0.994, 0.996, 1);
+  }
+}
+@media (prefers-reduced-motion: reduce){
+  :root{ --mover: 0; --d-espaco: 1ms; --d-espaco-rapido: 1ms; --d-espaco-lento: 1ms; --d-longa: 1ms; }
+}
+:root[data-tema="claro"]{ color-scheme: light; }
+:root[data-tema="escuro"]{ color-scheme: dark; }
