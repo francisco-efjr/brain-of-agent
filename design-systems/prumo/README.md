@@ -11,7 +11,8 @@ Prumo é o fio que dá a vertical exata: precisão, hierarquia e nada torto.
 
 | Arquivo | O que é |
 |---|---|
-| `tokens.css` | cor (OKLCH + `light-dark()`), tipo fluido, espaço, raios, molas em `linear()` |
+| `tokens.css` | cor derivada da paleta (OKLCH + `light-dark()`), tipo fluido, espaço, raios, molas em `linear()` |
+| `paletas.py` → `paletas.css` | as 8 paletas por assunto; o script confere o contraste e gera o CSS |
 | `prumo.css` | componentes `p-*` |
 | `prumo.js` | tema, doca, tarefas, copiar, dica, agenda (sem dependências) |
 | `fontes/inter-latin.woff2` | Inter variável, subconjunto latino, 44 KB (OFL, ver `fontes/LICENCA.md`) |
@@ -39,10 +40,35 @@ Comece copiando `paginas/exemplo.html` (fictício, usa todos os componentes; mon
 5. **Movimento explica mudança; não enfeita.** Quanto mais frequente a ação, menos animação. Primeira pintura: só o
    cabeçalho surge, uma vez, em 420ms. Tudo interrompível (transição CSS, não keyframe, para o que a pessoa dispara).
 6. **Vidro só no que flutua sobre o conteúdo** (a doca). Nunca em painel de texto (HIG Materials; NN/g sobre Liquid Glass).
-7. **Cor com função.** Papel e tinta quentes, um acento (laranja-sinal) para "olhe aqui", estados verde/âmbar/vermelho
-   sempre com palavra junto. Nada de gradiente roxo.
+7. **Cor com função, adaptada ao assunto.** Uma paleta por demanda (ver "Cor por demanda"), um acento por página para
+   "olhe aqui", estados verde/âmbar/vermelho fixos e sempre com palavra junto. Nada de gradiente roxo.
 8. **Legível de verdade.** Corpo de 16 a 17px, linha de 68 caracteres, contraste AA em `--tinta-2`, `tabular-nums`
    em toda coluna de números, `text-wrap: balance` em títulos e `pretty` em parágrafos.
+
+## Cor por demanda
+
+A cor se adapta ao assunto. Cada paleta é um matiz de acento; o papel e a tinta herdam o matiz com croma mínimo, então
+a página inteira muda de temperatura. As cores de estado (verde ok, âmbar atenção, vermelho erro) são fixas em todas.
+
+| `data-paleta` | Quando usar |
+|---|---|
+| `sinal` (padrão) | operação, status do dia, pendências, assunto misto |
+| `ciencia` | ciência, pesquisa, explicação, divulgação |
+| `codigo` | código, engenharia, arquitetura, revisão |
+| `jogo` | jogos, cortes de live, entretenimento |
+| `dinheiro` | dinheiro, custos, preços, compras |
+| `saude` | saúde, corpo, rotina, natureza |
+| `alerta` | só quando a página inteira é sobre algo quebrado: incidente, falha, diagnóstico |
+| `rede` | rede, internet, infraestrutura, hardware |
+
+- Escolha pelo assunto principal da demanda, não pelo humor. Na dúvida, `sinal`.
+- Na página: `<html lang="pt-BR" data-paleta="ciencia">`, ou `montar.py … --paleta ciencia`.
+- Numa seção (comparar dois assuntos lado a lado): `<section data-paleta="jogo">`. A seção troca o acento; para pintar
+  também o fundo dela, use `background:var(--papel)` nela.
+- Paleta nova: acrescente em `PALETAS` no `paletas.py` e rode `python paletas.py`. Ele mede o contraste (texto em
+  acento ≥ 4,5:1, gráfico ≥ 3:1, texto sobre o destaque ≥ 7:1 e ≥ 4,5:1, no claro e no escuro, já com o mapeamento de
+  gamut do navegador) e só gera o `paletas.css` se todas passarem. Não edite o `paletas.css` à mão.
+- Mostruário: `exemplos/paletas.html`.
 
 ## Anatomia de uma página
 

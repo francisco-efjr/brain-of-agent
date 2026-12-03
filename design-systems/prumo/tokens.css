@@ -1,25 +1,33 @@
 /* Prumo · tokens
    Cor em OKLCH (luminosidade perceptual: o mesmo L parece igualmente claro em qualquer matiz).
    Claro/escuro por light-dark(): segue o sistema; [data-tema] na <html> força um dos dois. */
+/* Cor da página: derivada da paleta (paletas.css, gerado e conferido por paletas.py).
+   Papel e tinta herdam o matiz com croma mínimo, então a página inteira muda de temperatura,
+   não só o acento. Vale em :root e em qualquer [data-paleta], para uma seção ter paleta própria. */
+:root, [data-paleta]{
+  --papel:      light-dark(oklch(0.985 0.005 var(--matiz-papel)), oklch(0.165 0.007 var(--matiz-papel)));
+  --papel-2:    light-dark(oklch(0.962 0.007 var(--matiz-papel)), oklch(0.205 0.008 var(--matiz-papel)));  /* faixa, destaque de linha */
+  --papel-3:    light-dark(oklch(0.93 0.009 var(--matiz-papel)),  oklch(0.255 0.009 var(--matiz-papel)));  /* trilho, célula vazia */
+  --tinta:      light-dark(oklch(0.22 0.012 var(--matiz-papel)),  oklch(0.95 0.006 var(--matiz-papel)));   /* texto principal */
+  --tinta-2:    light-dark(oklch(0.46 0.012 var(--matiz-papel)),  oklch(0.74 0.008 var(--matiz-papel)));   /* apoio, AA em corpo */
+  --tinta-3:    light-dark(oklch(0.6 0.01 var(--matiz-papel)),    oklch(0.58 0.008 var(--matiz-papel)));   /* só rótulo grande ou decorativo */
+  --fio:        light-dark(oklch(0.22 0.012 var(--matiz-papel) / 0.12), oklch(0.95 0.006 var(--matiz-papel) / 0.12));
+  --fio-forte:  light-dark(oklch(0.22 0.012 var(--matiz-papel) / 0.24), oklch(0.95 0.006 var(--matiz-papel) / 0.24));
+
+  /* Um único acento por página (ou por seção com data-paleta). "Olhe aqui", nunca enfeite. */
+  --sinal:      light-dark(oklch(var(--sinal-l) var(--croma) var(--matiz)), oklch(var(--sinal-l-escuro) var(--croma-escuro) var(--matiz)));
+  --sinal-tinta:light-dark(oklch(var(--sinal-tinta-l) calc(var(--croma) * 0.9) var(--matiz)), oklch(var(--sinal-tinta-l-escuro) calc(var(--croma-escuro) * 0.8) var(--matiz)));
+  --sinal-fundo:light-dark(oklch(var(--sinal-l) var(--croma) var(--matiz) / 0.09), oklch(var(--sinal-l-escuro) var(--croma-escuro) var(--matiz) / 0.12));
+
+  --vidro:      light-dark(oklch(0.985 0.005 var(--matiz-papel) / 0.72), oklch(0.22 0.008 var(--matiz-papel) / 0.68));
+}
+[data-paleta]:not(:root){ color:var(--tinta); }
+
 :root{
   color-scheme:light dark;
 
-  /* Superfícies: papel quente no claro, grafite quente no escuro. Nada de cinza azulado genérico. */
-  --papel:      light-dark(oklch(0.985 0.004 85), oklch(0.165 0.006 60));
-  --papel-2:    light-dark(oklch(0.962 0.006 80), oklch(0.205 0.007 60));   /* faixa, destaque de linha */
-  --papel-3:    light-dark(oklch(0.93 0.008 78),  oklch(0.255 0.008 60));   /* trilho, célula vazia */
-  --tinta:      light-dark(oklch(0.22 0.012 60),  oklch(0.95 0.006 85));    /* texto principal */
-  --tinta-2:    light-dark(oklch(0.46 0.012 60),  oklch(0.74 0.008 80));    /* texto de apoio, AA em corpo */
-  --tinta-3:    light-dark(oklch(0.6 0.01 60),    oklch(0.58 0.008 80));    /* só rótulo grande ou decorativo */
-  --fio:        light-dark(oklch(0.22 0.012 60 / 0.12), oklch(0.95 0.006 85 / 0.12));  /* filete de 1px */
-  --fio-forte:  light-dark(oklch(0.22 0.012 60 / 0.24), oklch(0.95 0.006 85 / 0.24));
-
-  /* Um único acento: laranja-sinal. Usado para "olhe aqui", nunca para enfeite. */
-  --sinal:      light-dark(oklch(0.6 0.19 40),  oklch(0.75 0.16 52));
-  --sinal-tinta:light-dark(oklch(0.5 0.17 38),  oklch(0.8 0.13 55));       /* texto em acento, AA */
-  --sinal-fundo:light-dark(oklch(0.6 0.19 40 / 0.09), oklch(0.75 0.16 52 / 0.12));
-
-  /* Estado. Cor nunca sozinha: sempre com palavra ou forma junto. */
+  /* Estado. Fixo em todas as paletas: verde, âmbar e vermelho nunca mudam de sentido.
+     Cor nunca sozinha: sempre com palavra ou forma junto. */
   --ok:         light-dark(oklch(0.55 0.13 152), oklch(0.77 0.14 152));
   --ok-fundo:   light-dark(oklch(0.55 0.13 152 / 0.1), oklch(0.77 0.14 152 / 0.13));
   --atencao:    light-dark(oklch(0.58 0.13 72),  oklch(0.82 0.14 82));
@@ -28,8 +36,7 @@
   --erro-fundo: light-dark(oklch(0.55 0.19 27 / 0.09), oklch(0.72 0.16 25 / 0.13));
   --neutro:     var(--tinta-3);
 
-  /* Vidro: só na camada de controles que flutua sobre o conteúdo (doca). */
-  --vidro:      light-dark(oklch(0.985 0.004 85 / 0.72), oklch(0.22 0.007 60 / 0.68));
+  /* Vidro: só na camada de controles que flutua sobre o conteúdo (doca). --vidro vem da paleta. */
   --vidro-borda:light-dark(oklch(1 0 0 / 0.7), oklch(1 0 0 / 0.09));
   --sombra-doca:0 1px 0 var(--vidro-borda) inset, 0 8px 28px oklch(0.2 0.02 60 / 0.16), 0 0 0 0.5px var(--fio-forte);
 

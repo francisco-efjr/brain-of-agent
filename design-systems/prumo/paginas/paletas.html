@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prumo · paletas</title>
+<meta name="color-scheme" content="light dark">
+<!-- prumo:head -->
+<style>
+  .faixa{ background:var(--papel); color:var(--tinta); padding:clamp(var(--e-7), 5vw, var(--e-9)) clamp(var(--e-5), 5vw, var(--e-9)); border-top:1px solid var(--fio); }
+  .faixa__grade{ max-width:var(--largura); margin-inline:auto; display:grid; gap:var(--e-6) var(--e-8); grid-template-columns:minmax(0, 1.4fr) minmax(0, 1fr); align-items:end; }
+  .faixa__nome{ font-family:var(--fonte-mono); font-size:var(--t-rotulo); color:var(--tinta-2); }
+  .faixa h2{ font-size:var(--t-h2); line-height:var(--lh-h); letter-spacing:var(--tr-h2); margin-top:var(--e-2); }
+  .faixa h2 em{ font-style:normal; color:var(--sinal-tinta); }
+  .faixa__assunto{ color:var(--tinta-2); margin-top:var(--e-2); }
+  .faixa .p-num{ border-top-color:var(--sinal); }
+  .faixa .p-num__valor{ color:var(--sinal-tinta); }
+  .faixa__pips{ display:flex; gap:4px; margin-top:var(--e-3); }
+  .faixa__amostras{ display:flex; gap:var(--e-2); margin-top:var(--e-4); flex-wrap:wrap; }
+  .faixa__amostras span{ width:28px; height:28px; border-radius:var(--r-1); box-shadow:inset 0 0 0 1px var(--fio); }
+  @media (max-width:720px){ .faixa__grade{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+<header class="p-pagina" style="padding-bottom:var(--e-8)" id="resumo"><div class="p-coluna">
+  <div class="p-abre">
+    <p class="p-sobre"><span>Prumo</span><span>8 paletas</span></p>
+    <h1 class="p-titulo">A cor muda com o <em>assunto</em>. O sentido das cores de estado, nunca.</h1>
+    <p class="p-lead">Cada paleta é um matiz de acento com luminosidade afinada. O papel e a tinta herdam o matiz, então a página inteira muda de temperatura. Todas passam no AA, no claro e no escuro, medidas por <code class="p-cod">paletas.py</code>. Verde, âmbar e vermelho continuam querendo dizer ok, atenção e erro.</p>
+  </div>
+</div></header>
+
+<section class="faixa" data-paleta="sinal" id="sinal"><div class="faixa__grade"><div>
+  <span class="faixa__nome">data-paleta="sinal" · padrão</span><h2>O que importa hoje, <em>e o que depende de você.</em></h2>
+  <p class="faixa__assunto">Operação, status do dia, pendências.</p>
+  <div class="faixa__amostras"><span style="background:var(--sinal)"></span><span style="background:var(--sinal-tinta)"></span><span style="background:var(--sinal-fundo)"></span><span style="background:var(--papel-2)"></span><span style="background:var(--tinta)"></span></div>
+</div><div class="p-num"><span class="p-num__rotulo">Pendências</span><span class="p-num__valor">12</span><span class="p-num__ctx"><span class="p-estado p-estado--ok">ok</span> · <span class="p-estado p-estado--atencao">atenção</span> · <span class="p-estado p-estado--erro">erro</span></span><div class="faixa__pips"><i class="p-pip"></i><i class="p-pip p-pip--sinal"></i><i class="p-pip p-pip--planejado"></i><i class="p-pip p-pip--atrasado"></i></div></div></div></section>
+
+<section class="faixa" data-paleta="ciencia" id="ciencia"><div class="faixa__grade"><div>
+  <span class="faixa__nome">data-paleta="ciencia"</span><h2>Por que o céu é escuro <em>se há estrelas em toda parte?</em></h2>
+  <p class="faixa__assunto">Ciência, pesquisa, explicação.</p>
+  <div class="faixa__amostras"><span style="background:var(--sinal)"></span><span style="background:var(--sinal-tinta)"></span><span style="background:var(--sinal-fundo)"></span><span style="background:var(--papel-2)"></span><span style="background:var(--tinta)"></span></div>
+</div><div class="p-num"><span class="p-num__rotulo">Idade do universo</span><span class="p-num__valor">13,8<span class="p-num__unid">bi anos</span></span><span class="p-num__ctx"><span class="p-estado p-estado--ok">ok</span> · <span class="p-estado p-estado--atencao">atenção</span> · <span class="p-estado p-estado--erro">erro</span></span><div class="faixa__pips"><i class="p-pip"></i><i class="p-pip p-pip--sinal"></i><i class="p-pip p-pip--planejado"></i><i class="p-pip p-pip--atrasado"></i></div></div></div></section>
+
+<section class="faixa" data-paleta="codigo" id="codigo"><div class="faixa__grade"><div>
+  <span class="faixa__nome">data-paleta="codigo"</span><h2>A suíte passa no Linux; <em>12 testes falham no Windows.</em></h2>
+  <p class="faixa__assunto">Código, engenharia, arquitetura, revisão.</p>
+  <div class="faixa__amostras"><span style="background:var(--sinal)"></span><span style="background:var(--sinal-tinta)"></span><span style="background:var(--sinal-fundo)"></span><span style="background:var(--papel-2)"></span><span style="background:var(--tinta)"></span></div>
+</div><div class="p-num"><span class="p-num__rotulo">Testes passando</span><span class="p-num__valor">1.078</span><span class="p-num__ctx"><span class="p-estado p-estado--ok">ok</span> · <span class="p-estado p-estado--atencao">atenção</span> · <span class="p-estado p-estado--erro">erro</span></span><div class="faixa__pips"><i class="p-pip"></i><i class="p-pip p-pip--sinal"></i><i class="p-pip p-pip--planejado"></i><i class="p-pip p-pip--atrasado"></i></div></div></div></section>
+
+<section class="faixa" data-paleta="jogo" id="jogo"><div class="faixa__grade"><div>
+  <span class="faixa__nome">data-paleta="jogo"</span><h2>Duas vitórias em três partidas; <em>o ping estragou a terceira.</em></h2>
+  <p class="faixa__assunto">Jogos, cortes, entretenimento.</p>
+  <div class="faixa__amostras"><span style="background:var(--sinal)"></span><span style="background:var(--sinal-tinta)"></span><span style="background:var(--sinal-fundo)"></span><span style="background:var(--papel-2)"></span><span style="background:var(--tinta)"></span></div>
+</div><div class="p-num"><span class="p-num__rotulo">Vitórias</span><span class="p-num__valor">2<span class="p-num__unid">de 3</span></span><span class="p-num__ctx"><span class="p-estado p-estado--ok">ok</span> · <span class="p-estado p-estado--atencao">atenção</span> · <span class="p-estado p-estado--erro">erro</span></span><div class="faixa__pips"><i class="p-pip"></i><i class="p-pip p-pip--sinal"></i><i class="p-pip p-pip--planejado"></i><i class="p-pip p-pip--atrasado"></i></div></div></div></section>
+
+<section class="faixa" data-paleta="dinheiro" id="dinheiro"><div class="faixa__grade"><div>
+  <span class="faixa__nome">data-paleta="dinheiro"</span><h2>A placa nova se paga em <em>oito meses de render.</em></h2>
+  <p class="faixa__assunto">Dinheiro, custos, preços, compras.</p>
+  <div class="faixa__amostras"><span style="background:var(--sinal)"></span><span style="background:var(--sinal-tinta)"></span><span style="background:var(--sinal-fundo)"></span><span style="background:var(--papel-2)"></span><span style="background:var(--tinta)"></span></div>
+</div><div class="p-num"><span class="p-num__rotulo">Custo</span><span class="p-num__valor">R$ 4.299</span><span class="p-num__ctx"><span class="p-estado p-estado--ok">ok</span> · <span class="p-estado p-estado--atencao">atenção</span> · <span class="p-estado p-estado--erro">erro</span></span><div class="faixa__pips"><i class="p-pip"></i><i class="p-pip p-pip--sinal"></i><i class="p-pip p-pip--planejado"></i><i class="p-pip p-pip--atrasado"></i></div></div></div></section>
+
+<section class="faixa" data-paleta="saude" id="saude"><div class="faixa__grade"><div>
+  <span class="faixa__nome">data-paleta="saude"</span><h2>O sono melhorou, <em>mas só nos dias sem tela depois das 23h.</em></h2>
+  <p class="faixa__assunto">Saúde, corpo, rotina, natureza.</p>
+  <div class="faixa__amostras"><span style="background:var(--sinal)"></span><span style="background:var(--sinal-tinta)"></span><span style="background:var(--sinal-fundo)"></span><span style="background:var(--papel-2)"></span><span style="background:var(--tinta)"></span></div>
+</div><div class="p-num"><span class="p-num__rotulo">Sono médio</span><span class="p-num__valor">7,2<span class="p-num__unid">h</span></span><span class="p-num__ctx"><span class="p-estado p-estado--ok">ok</span> · <span class="p-estado p-estado--atencao">atenção</span> · <span class="p-estado p-estado--erro">erro</span></span><div class="faixa__pips"><i class="p-pip"></i><i class="p-pip p-pip--sinal"></i><i class="p-pip p-pip--planejado"></i><i class="p-pip p-pip--atrasado"></i></div></div></div></section>
+
+<section class="faixa" data-paleta="alerta" id="alerta"><div class="faixa__grade"><div>
+  <span class="faixa__nome">data-paleta="alerta"</span><h2>O envio parou na segunda <em>porque o navegador fechou.</em></h2>
+  <p class="faixa__assunto">Incidente, falha, diagnóstico de problema.</p>
+  <div class="faixa__amostras"><span style="background:var(--sinal)"></span><span style="background:var(--sinal-tinta)"></span><span style="background:var(--sinal-fundo)"></span><span style="background:var(--papel-2)"></span><span style="background:var(--tinta)"></span></div>
+</div><div class="p-num"><span class="p-num__rotulo">Parado há</span><span class="p-num__valor">3<span class="p-num__unid">dias</span></span><span class="p-num__ctx"><span class="p-estado p-estado--ok">ok</span> · <span class="p-estado p-estado--atencao">atenção</span> · <span class="p-estado p-estado--erro">erro</span></span><div class="faixa__pips"><i class="p-pip"></i><i class="p-pip p-pip--sinal"></i><i class="p-pip p-pip--planejado"></i><i class="p-pip p-pip--atrasado"></i></div></div></div></section>
+
+<section class="faixa" data-paleta="rede" id="rede"><div class="faixa__grade"><div>
+  <span class="faixa__nome">data-paleta="rede"</span><h2>O ping alto não é o Wi&#8209;Fi; <em>é a rota até São Paulo.</em></h2>
+  <p class="faixa__assunto">Rede, internet, infraestrutura, hardware.</p>
+  <div class="faixa__amostras"><span style="background:var(--sinal)"></span><span style="background:var(--sinal-tinta)"></span><span style="background:var(--sinal-fundo)"></span><span style="background:var(--papel-2)"></span><span style="background:var(--tinta)"></span></div>
+</div><div class="p-num"><span class="p-num__rotulo">Ping</span><span class="p-num__valor">48<span class="p-num__unid">ms</span></span><span class="p-num__ctx"><span class="p-estado p-estado--ok">ok</span> · <span class="p-estado p-estado--atencao">atenção</span> · <span class="p-estado p-estado--erro">erro</span></span><div class="faixa__pips"><i class="p-pip"></i><i class="p-pip p-pip--sinal"></i><i class="p-pip p-pip--planejado"></i><i class="p-pip p-pip--atrasado"></i></div></div></div></section>
+</main>
+
+<nav class="p-doca" aria-label="Paletas">
+  <div class="p-doca__itens">
+    <span class="p-doca__marca" aria-hidden="true"></span>
+    <a href="#sinal">sinal</a><a href="#ciencia">ciência</a><a href="#codigo">código</a><a href="#jogo">jogo</a><a href="#dinheiro">dinheiro</a><a href="#saude">saúde</a><a href="#alerta">alerta</a><a href="#rede">rede</a>
+  </div>
+  <span class="p-doca__sep" aria-hidden="true"></span>
+  <button type="button" data-p-tema></button>
+</nav>
+<!-- prumo:js -->
+</body>
+</html>

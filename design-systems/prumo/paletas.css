@@ -1,0 +1,18 @@
+/* Prumo · paletas. GERADO por paletas.py: edite lá e rode de novo (a conferência de contraste vai junto).
+   Uso: <html data-paleta="ciencia">, ou numa seção para comparar dois assuntos. Sem atributo = sinal. */
+/* operação, status do dia, pendências (padrão) */
+:root, [data-paleta="sinal"]{ --matiz:40; --croma:0.19; --sinal-l:0.6; --sinal-tinta-l:0.50; --sinal-l-escuro:0.75; --sinal-tinta-l-escuro:0.80; --croma-escuro:0.16; --matiz-papel:80; }
+/* ciência, pesquisa, explicação, divulgação */
+[data-paleta="ciencia"]{ --matiz:255; --croma:0.16; --sinal-l:0.55; --sinal-tinta-l:0.45; --sinal-l-escuro:0.74; --sinal-tinta-l-escuro:0.79; --croma-escuro:0.13; --matiz-papel:250; }
+/* código, engenharia, arquitetura, revisão */
+[data-paleta="codigo"]{ --matiz:280; --croma:0.17; --sinal-l:0.55; --sinal-tinta-l:0.45; --sinal-l-escuro:0.75; --sinal-tinta-l-escuro:0.80; --croma-escuro:0.14; --matiz-papel:275; }
+/* jogos, cortes de live, entretenimento */
+[data-paleta="jogo"]{ --matiz:345; --croma:0.2; --sinal-l:0.58; --sinal-tinta-l:0.48; --sinal-l-escuro:0.76; --sinal-tinta-l-escuro:0.81; --croma-escuro:0.17; --matiz-papel:350; }
+/* dinheiro, custos, preços, compras */
+[data-paleta="dinheiro"]{ --matiz:85; --croma:0.15; --sinal-l:0.62; --sinal-tinta-l:0.52; --sinal-l-escuro:0.8; --sinal-tinta-l-escuro:0.85; --croma-escuro:0.14; --matiz-papel:90; }
+/* saúde, corpo, rotina, natureza */
+[data-paleta="saude"]{ --matiz:165; --croma:0.13; --sinal-l:0.58; --sinal-tinta-l:0.48; --sinal-l-escuro:0.77; --sinal-tinta-l-escuro:0.82; --croma-escuro:0.12; --matiz-papel:160; }
+/* incidente, falha, diagnóstico de problema */
+[data-paleta="alerta"]{ --matiz:28; --croma:0.2; --sinal-l:0.57; --sinal-tinta-l:0.47; --sinal-l-escuro:0.72; --sinal-tinta-l-escuro:0.77; --croma-escuro:0.17; --matiz-papel:30; }
+/* rede, internet, infraestrutura, hardware */
+[data-paleta="rede"]{ --matiz:215; --croma:0.13; --sinal-l:0.58; --sinal-tinta-l:0.48; --sinal-l-escuro:0.77; --sinal-tinta-l-escuro:0.82; --croma-escuro:0.12; --matiz-papel:220; }
